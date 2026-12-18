@@ -1,12 +1,11 @@
 # BeatSaver Plus
-A Tampermonkey script that renovates the BeatSaver website to be more UI/UX-friendly. 
+A userscript that gives all of [BeatSaver](https://beatsaver.com) a modern redesign.
 
-New features are constantly being added.
+Maps, playlists, profiles and the mapper leaderboard all get a cleaner, darker look that matches from page to page. Searching is quicker too, with the most useful filters always one click away. It's still the BeatSaver you know, just nicer to use.
 
-## Features
-- Hides a lot of unnecessary information that made the page look too busy
-- Minimized the amount of redundant information in the map cards
-- Revamped the search functionality to look cleaner and expand filter capabilities
+## Install
+1. Install a userscript manager such as [Violentmonkey](https://violentmonkey.github.io/) or Tampermonkey.
+2. Open [BeatSaverPlus.user.js](https://raw.githubusercontent.com/namaki-mono/BeatSaver-Plus/main/BeatSaverPlus.user.js) and confirm the install. Updates are picked up automatically.
 
 ## Screenshots
-![image](https://github.com/namaki-mono/BeatSaver-Plus/assets/81204441/b1a1313a-f980-4910-a635-068f5eed3aad)
+*Coming soon.*
