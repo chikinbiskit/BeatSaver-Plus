@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BeatSaver Plus
 // @namespace    https://github.com/namaki-mono
-// @version      1.0.3
+// @version      1.0.4
 // @description  A modern redesign of the entire BeatSaver website.
 // @author       namaki mono
 // @match        https://beatsaver.com/*
@@ -125,7 +125,7 @@
   });
 
   const GROUPS = [
-    { label: 'Order', exclusive: true, options: [order('Latest'), order('Rating', 'Rating')] },
+    { label: 'Order', exclusive: true, options: [order('Relevance'), order('Latest', 'Latest'), order('Rating', 'Rating')] },
     { label: 'Filter', exclusive: false, options: [flag('Following', 'followed'), flag('Verified', 'verified'), flag('Curated', 'curated'), flag('Ranked', 'leaderboard', 'Ranked')] },
     { label: 'Range', exclusive: true, options: [range('Day', 1), range('Week', 7), range('Month', 30), range('Year', 365), range('All', null)] },
   ];
