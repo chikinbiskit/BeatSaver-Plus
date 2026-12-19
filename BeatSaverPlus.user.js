@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BeatSaver Plus
 // @namespace    https://github.com/namaki-mono
-// @version      1.0.1
+// @version      1.0.2
 // @description  A modern redesign of the entire BeatSaver website.
 // @author       namaki mono
 // @match        https://beatsaver.com/*
@@ -1782,6 +1782,8 @@
   /* Profile page */
   --bsp-sidebar-size: 21rem;
   --bsp-sidebar-gap: 1.5rem;
+  --bsp-sidebar-scroll-lane: 1.125rem; /* how far the profile sidebar reaches into that gap, for its scrollbar */
+  --bsp-scrollbar-thumb: rgb(255 255 255 / .4);
   --bsp-profile-card-bg: #2a2a2a;
   --bsp-avatar-size: 9rem;
   --bsp-avatar-ring: 4px;
@@ -3592,6 +3594,10 @@ ${SITE.playlistRow} > .playlist-info {
   }
 }
 @media (min-width: 992px) {
+  /* Starts exactly where the sidebar sticks, so it never slides before sticking */
+  ${SITE.playlistRow} {
+    margin-block-start: 0 !important; /* .mt-3 is !important */
+  }
   ${SITE.playlistRow} > .playlist-info {
     align-self: flex-start;
     /* Stays in view below the fixed navbar; one taller than the window scrolls on its own */
@@ -3600,6 +3606,7 @@ ${SITE.playlistRow} > .playlist-info {
     max-block-size: calc(100dvh - var(--bsp-nav-block-size, 56px) - 2 * var(--bsp-content-gap));
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
 }
 @media (min-width: 1200px) {
@@ -3679,7 +3686,8 @@ ${SITE.playlistRow} > .playlist-info {
       display: flex;
       flex-flow: column nowrap;
       gap: var(--bsp-gap) 0;
-      margin: 0;
+      /* Reaches into the column gap, so the scrollbar sits there and not on the cards */
+      margin: 0 calc(-1 * var(--bsp-sidebar-scroll-lane)) 0 0;
       /* Stays in view below the fixed navbar while the maps scroll */
       position: sticky;
       inset-block-start: calc(var(--bsp-nav-block-size, 56px) + var(--bsp-content-gap));
@@ -3690,13 +3698,24 @@ ${SITE.playlistRow} > .playlist-info {
       scrollbar-width: thin;
 
       > [class*="col-"] {
-        inline-size: auto;
+        inline-size: var(--bsp-sidebar-size); /* the same with or without a scrollbar */
         max-inline-size: none;
         flex: none;
         margin: 0 !important; /* Bootstrap's mb-3 utility is !important */
         padding: 0;
       }
     }
+  }
+}
+
+/* ---- Profile and playlist sidebars: scrollbar ---- */
+:is(${SITE.profileRow}, ${SITE.playlistRow} > .playlist-info) {
+  scrollbar-color: var(--bsp-scrollbar-thumb) transparent;
+}
+/* Classic scrollbars are always drawn, so hide them until needed; they keep their space, so nothing shifts */
+@media (hover: hover) {
+  :is(${SITE.profileRow}, ${SITE.playlistRow} > .playlist-info):not(:hover, :focus-visible, :has(:focus-visible)) {
+    scrollbar-color: transparent transparent;
   }
 }
 
